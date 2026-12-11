@@ -42,6 +42,26 @@ router.get("/stats", async (req, res) => {
 
     const lowStock = await Product.countDocuments({ stock: { $lte: 10 }, status: "Active" });
 
+    const trendStart = new Date();
+    trendStart.setUTCHours(0, 0, 0, 0);
+    trendStart.setUTCDate(trendStart.getUTCDate() - 6);
+    const trendByDate = new Map();
+    orders.forEach(order => {
+      if (order.status === "Cancelled" || order.createdAt < trendStart) return;
+      const key = order.createdAt.toISOString().slice(0, 10);
+      const row = trendByDate.get(key) || { revenue: 0, orders: 0 };
+      row.revenue += order.totalPrice;
+      row.orders += 1;
+      trendByDate.set(key, row);
+    });
+    const revenueTrend = Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(trendStart);
+      date.setUTCDate(date.getUTCDate() + index);
+      const key = date.toISOString().slice(0, 10);
+      const row = trendByDate.get(key) || {};
+      return { date: key, revenue: Math.round(row?.revenue || 0), orders: row?.orders || 0 };
+    });
+
     res.json({
       success: true,
       message: "Stats loaded",
@@ -60,6 +80,7 @@ router.get("/stats", async (req, res) => {
           lowStockProducts: lowStock,
         },
         recentOrders,
+        revenueTrend,
       },
     });
   } catch (err) {

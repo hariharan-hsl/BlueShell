@@ -4,12 +4,29 @@ E-commerce storefront and admin dashboard: Express + MongoDB API (`backend/`) se
 
 ## Run locally
 
+The React storefront runs in Vite and proxies `/api` to the Express server. In two terminals, start the API and frontend:
+
 ```bash
 cd backend
 npm install
-cp .env.example .env   # then edit the values (see below)
+cp .env.example .env
+npm run dev
+```
+
+```bash
+npm install
+npm run dev
+```
+
+The storefront is available at `http://localhost:5173`. The existing account and admin pages continue to be served by Express at `http://localhost:5000`.
+
+For a production build, run `npm run build` at the repository root. The Express app serves the generated `frontend/dist` storefront, then the legacy account and admin pages.
+
+The API setup details are below.
+
+```bash
+cd backend
 npm run seed           # WARNING: see below
-npm run dev            # http://localhost:5000
 ```
 
 > **WARNING: `npm run seed` DROPS ALL COLLECTIONS** in the database named by `MONGO_URI`, then recreates sample data and the admin user. Never run it against a shared or production database.

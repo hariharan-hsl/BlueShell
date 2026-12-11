@@ -1,6 +1,7 @@
 const request = require("supertest");
 const app     = require("../app");
 const { createUser, createAdmin, auth } = require("./helpers");
+const Order   = require("../models/Order");
 
 const id = "64b000000000000000000000";
 
@@ -70,4 +71,19 @@ test("storefront reads stay public", async () => {
   for (const path of ["/api/products", "/api/categories", "/api/banners", "/api/settings"]) {
     expect((await request(app).get(path)).status).toBe(200);
   }
+});
+
+test("admin stats include a seven-day revenue trend and exclude cancelled orders", async () => {
+  const { user, token } = await createAdmin();
+  const address = { name: "Admin", phone: "1234567890", street: "1 Main St", city: "Pune", state: "MH", pincode: "411001" };
+  await Order.create([
+    { user: user._id, shippingAddress: address, paymentMethod: "COD", itemsPrice: 120, totalPrice: 120, status: "Delivered" },
+    { user: user._id, shippingAddress: address, paymentMethod: "COD", itemsPrice: 300, totalPrice: 300, status: "Cancelled" },
+  ]);
+  const res = await request(app).get("/api/admin/stats").set(auth(token));
+
+  expect(res.status).toBe(200);
+  expect(res.body.data.revenueTrend).toHaveLength(7);
+  const today = new Date().toISOString().slice(0, 10);
+  expect(res.body.data.revenueTrend[6]).toEqual({ date: today, revenue: 120, orders: 1 });
 });

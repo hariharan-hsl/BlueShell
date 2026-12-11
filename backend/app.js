@@ -1,4 +1,5 @@
 const path           = require("path");
+const fs             = require("fs");
 const express        = require("express");
 const cors           = require("cors");
 const productRoutes  = require("./routes/productRoutes");
@@ -21,6 +22,10 @@ const app = express();
 /* 0 → false so express-rate-limit still warns (ERR_ERL_UNEXPECTED_X_FORWARDED_FOR) if we're behind an unconfigured proxy */
 app.set("trust proxy", config.trustProxy || false);
 const FRONTEND_DIR = path.join(__dirname, "..", "frontend");
+const BUILT_FRONTEND_DIR = path.join(FRONTEND_DIR, "dist");
+const FRONTEND_ENTRY = fs.existsSync(path.join(BUILT_FRONTEND_DIR, "index.html"))
+  ? path.join(BUILT_FRONTEND_DIR, "index.html")
+  : path.join(FRONTEND_DIR, "index.html");
 
 /* ── Middleware ── */
 app.use(cors({ origin: "*" }));
@@ -29,6 +34,24 @@ app.use("/api/payments/razorpay/webhook", express.raw({ type: "application/json"
 app.use(express.json({ limit: "5mb" }));
 
 /* ── Serve frontend static files ── */
+const REACT_PAGE_ALIASES = {
+  "/index.html": "/",
+  "/shop.html": "/shop",
+  "/categories.html": "/categories",
+  "/deals.html": "/deals",
+  "/new-arrivals.html": "/new-arrivals",
+  "/best-sellers.html": "/best-sellers",
+  "/about.html": "/about",
+  "/contact.html": "/contact",
+  "/account.html": "/account",
+  "/admin-dashboard.html": "/admin",
+};
+app.get(Object.keys(REACT_PAGE_ALIASES), (req, res) => {
+  const pathname = req.originalUrl.split("?")[0];
+  const search = req.originalUrl.slice(pathname.length);
+  res.redirect(302, `${REACT_PAGE_ALIASES[pathname]}${search}`);
+});
+app.use(express.static(BUILT_FRONTEND_DIR));
 app.use(express.static(FRONTEND_DIR));
 
 /* ── API Routes ── */
@@ -55,7 +78,7 @@ app.get("/api/health", health);
 
 /* ── Serve index.html for the root and non-API routes ── */
 app.get(/^\/(?!api).*/, (req, res) => {
-  res.sendFile(path.join(FRONTEND_DIR, "index.html"));
+  res.sendFile(FRONTEND_ENTRY);
 });
 
 /* ── 404 handler ── */

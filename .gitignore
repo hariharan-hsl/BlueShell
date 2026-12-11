@@ -1,5 +1,10 @@
 # Dependencies
 node_modules/
+frontend/dist/
+.vite/
+.cache/
+coverage/
+.nyc_output/
 
 # Environment / secrets
 .env
@@ -11,11 +16,26 @@ node_modules/
 .vscode/
 .playwright-mcp/
 .idea/
+.history/
+playwright-report/
+test-results/
 
 # Logs
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Editor temporary files
+*.swp
+*.swo
+*.tmp

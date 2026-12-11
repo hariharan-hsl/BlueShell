@@ -1,12 +1,19 @@
 {
   "name": "blueshell",
   "private": true,
-  "description": "Frontend CSS tooling. The API lives in backend/.",
+  "description": "BlueShell React storefront with Express API.",
   "scripts": {
-    "build:css": "tailwindcss -c tailwind.config.js -i styles/app.css -o frontend/assets/app.css --minify",
-    "watch:css": "tailwindcss -c tailwind.config.js -i styles/app.css -o frontend/assets/app.css --watch"
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.17"
+    "@vitejs/plugin-react": "^6.3.1"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "vite": "^8.4.2"
   }
 }

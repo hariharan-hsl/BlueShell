@@ -1,5 +1,7 @@
 # UI Redesign: Clean Minimal Retail
 
+> Superseded by the React migration. The HTML, CSS, and JavaScript files remain as source references for now; remove unused legacy files only after the React migration is complete and verified.
+
 - Date: 2026-12-03
 - Status: Approved
 - Scope: all 10 frontend pages (storefront and admin)

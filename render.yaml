@@ -8,7 +8,7 @@ services:
     plan: free
     branch: main
     autoDeploy: true
-    buildCommand: cd backend && npm ci --omit=dev
+    buildCommand: npm ci && npm run build && cd backend && npm ci --omit=dev
     startCommand: cd backend && node server.js
     healthCheckPath: /api/health
     envVars:

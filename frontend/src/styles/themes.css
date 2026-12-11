@@ -1,0 +1,330 @@
+:root[data-store-theme="emerald"] {
+  --ink: #163327;
+  --muted: #587365;
+  --line: #d7e8dd;
+  --sh-1: 0 2px 10px rgba(20, 70, 45, 0.07);
+  --sh-2: 0 12px 30px rgba(20, 70, 45, 0.12);
+  --sh-3: 0 26px 60px rgba(20, 70, 45, 0.2);
+}
+
+:root[data-store-theme="violet"] {
+  --ink: #29213e;
+  --muted: #6b6280;
+  --line: #e2dcef;
+  --sh-1: 0 2px 10px rgba(53, 38, 91, 0.07);
+  --sh-2: 0 12px 30px rgba(53, 38, 91, 0.12);
+  --sh-3: 0 26px 60px rgba(53, 38, 91, 0.2);
+}
+
+:root[data-store-theme="sunset"] {
+  --ink: #40251f;
+  --muted: #80665e;
+  --line: #f0ddd4;
+  --sh-1: 0 2px 10px rgba(95, 48, 30, 0.07);
+  --sh-2: 0 12px 30px rgba(95, 48, 30, 0.12);
+  --sh-3: 0 26px 60px rgba(95, 48, 30, 0.2);
+}
+
+:root[data-store-theme="dark"] {
+  color-scheme: dark;
+  --blue: #3f65c8;
+  --blue-600: #3155ae;
+  --blue-700: #b8caff;
+  --ink: #e7edf7;
+  --muted: #a6b3c7;
+  --line: #2a3951;
+  --bg: #0b1220;
+  --surface: #141f31;
+  --pale: #1e2d45;
+  --sh-1: 0 2px 10px rgba(0, 0, 0, 0.2);
+  --sh-2: 0 12px 30px rgba(0, 0, 0, 0.28);
+  --sh-3: 0 26px 60px rgba(0, 0, 0, 0.42);
+}
+
+html[data-store-theme="dark"] body,
+html[data-store-theme="dark"] .page-wrap {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .site-header,
+html[data-store-theme="dark"] .site-footer,
+html[data-store-theme="dark"] .search-box,
+html[data-store-theme="dark"] .suggestions,
+html[data-store-theme="dark"] .mobile-overlay nav,
+html[data-store-theme="dark"] .signin-btn,
+html[data-store-theme="dark"] .product-card,
+html[data-store-theme="dark"] .filters,
+html[data-store-theme="dark"] .quick-modal,
+html[data-store-theme="dark"] .category-pill-row button:not(.active),
+html[data-store-theme="dark"] .about-cover-card,
+html[data-store-theme="dark"] .about-values article,
+html[data-store-theme="dark"] .team-card,
+html[data-store-theme="dark"] .contact-card,
+html[data-store-theme="dark"] .contact-form,
+html[data-store-theme="dark"] .faq-block,
+html[data-store-theme="dark"] .store-offer-card,
+html[data-store-theme="dark"] .brand-filter,
+html[data-store-theme="dark"] .testimonial-card,
+html[data-store-theme="dark"] .auth-card,
+html[data-store-theme="dark"] .account-item,
+html[data-store-theme="dark"] .summary-card,
+html[data-store-theme="dark"] .order-card,
+html[data-store-theme="dark"] .profile-form,
+html[data-store-theme="dark"] .track-panel > form,
+html[data-store-theme="dark"] .invoice-panel,
+html[data-store-theme="dark"] .checkout-fields,
+html[data-store-theme="dark"] .success-panel {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .search-box,
+html[data-store-theme="dark"] .search-box:focus-within,
+html[data-store-theme="dark"] .search-clear,
+html[data-store-theme="dark"] .suggestions > a:hover,
+html[data-store-theme="dark"] .category-nav,
+html[data-store-theme="dark"] .mobile-overlay nav > a,
+html[data-store-theme="dark"] .footer-strip,
+html[data-store-theme="dark"] .list-tools select,
+html[data-store-theme="dark"] .filter-block > button:hover,
+html[data-store-theme="dark"] .quick-save,
+html[data-store-theme="dark"] .contact-form input,
+html[data-store-theme="dark"] .contact-form select,
+html[data-store-theme="dark"] .contact-form textarea,
+html[data-store-theme="dark"] .management-form input,
+html[data-store-theme="dark"] .checkout-fields input,
+html[data-store-theme="dark"] .track-panel input,
+html[data-store-theme="dark"] .coupon-row,
+html[data-store-theme="dark"] .payment-choice,
+html[data-store-theme="dark"] .quantity-control,
+html[data-store-theme="dark"] .skeleton-card {
+  background-color: #0f192a;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .category-nav,
+html[data-store-theme="dark"] .mobile-overlay nav > a,
+html[data-store-theme="dark"] .footer-strip,
+html[data-store-theme="dark"] .filter-title,
+html[data-store-theme="dark"] .filter-block,
+html[data-store-theme="dark"] .quick-perks,
+html[data-store-theme="dark"] .faq-item,
+html[data-store-theme="dark"] .order-card > header,
+html[data-store-theme="dark"] .order-card > footer,
+html[data-store-theme="dark"] .invoice-heading,
+html[data-store-theme="dark"] .invoice-meta,
+html[data-store-theme="dark"] .invoice-lines,
+html[data-store-theme="dark"] .track-steps {
+  border-color: var(--line);
+}
+
+html[data-store-theme="dark"] .logo-word:not(.logo-word--light),
+html[data-store-theme="dark"] .header-icon,
+html[data-store-theme="dark"] .category-nav a,
+html[data-store-theme="dark"] .mobile-overlay nav > a,
+html[data-store-theme="dark"] .suggestions b,
+html[data-store-theme="dark"] .footer-strip-grid b,
+html[data-store-theme="dark"] .footer-col > b,
+html[data-store-theme="dark"] .footer-note p,
+html[data-store-theme="dark"] .section-title h2,
+html[data-store-theme="dark"] .brand-title,
+html[data-store-theme="dark"] .circle-card b,
+html[data-store-theme="dark"] .listing-heading h1,
+html[data-store-theme="dark"] .product-name,
+html[data-store-theme="dark"] .product-price > b,
+html[data-store-theme="dark"] .filter-title > b,
+html[data-store-theme="dark"] .filter-block > b,
+html[data-store-theme="dark"] .quick-copy h2,
+html[data-store-theme="dark"] .auth-card h1,
+html[data-store-theme="dark"] .checkout-fields h2,
+html[data-store-theme="dark"] .about-hero > h1,
+html[data-store-theme="dark"] .about-cover-card b,
+html[data-store-theme="dark"] .about-values b,
+html[data-store-theme="dark"] .about-story h2,
+html[data-store-theme="dark"] .team-card b,
+html[data-store-theme="dark"] .contact-intro h1,
+html[data-store-theme="dark"] .contact-card b,
+html[data-store-theme="dark"] .contact-form h2,
+html[data-store-theme="dark"] .faq-block h3,
+html[data-store-theme="dark"] .faq-item > button,
+html[data-store-theme="dark"] .notfound h1,
+html[data-store-theme="dark"] .store-offer-card b,
+html[data-store-theme="dark"] .account-item b,
+html[data-store-theme="dark"] .account-item strong,
+html[data-store-theme="dark"] .summary-card h2,
+html[data-store-theme="dark"] .summary-card > div b,
+html[data-store-theme="dark"] .summary-card .summary-total b,
+html[data-store-theme="dark"] .order-products span,
+html[data-store-theme="dark"] .order-card > footer > b,
+html[data-store-theme="dark"] .invoice-meta b,
+html[data-store-theme="dark"] .invoice-total b,
+html[data-store-theme="dark"] .invoice-total strong,
+html[data-store-theme="dark"] .success-panel h2,
+html[data-store-theme="dark"] .empty-result b,
+html[data-store-theme="dark"] .empty-account h2 {
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .breadcrumbs b,
+html[data-store-theme="dark"] .list-tools,
+html[data-store-theme="dark"] .list-tools-left > b,
+html[data-store-theme="dark"] .filter-block > button,
+html[data-store-theme="dark"] .filter-wish,
+html[data-store-theme="dark"] .quick-save,
+html[data-store-theme="dark"] .quick-perks li,
+html[data-store-theme="dark"] .about-cover-card small,
+html[data-store-theme="dark"] .about-values p,
+html[data-store-theme="dark"] .contact-card small,
+html[data-store-theme="dark"] .contact-form label,
+html[data-store-theme="dark"] .faq-answer > p,
+html[data-store-theme="dark"] .brand-logo-fallback,
+html[data-store-theme="dark"] .brand-filter,
+html[data-store-theme="dark"] .account-item small,
+html[data-store-theme="dark"] .order-card > header,
+html[data-store-theme="dark"] .order-products small,
+html[data-store-theme="dark"] .order-card > footer,
+html[data-store-theme="dark"] .invoice-panel,
+html[data-store-theme="dark"] .invoice-heading > div > small,
+html[data-store-theme="dark"] .invoice-meta small,
+html[data-store-theme="dark"] .invoice-panel > p,
+html[data-store-theme="dark"] .invoice-total,
+html[data-store-theme="dark"] .track-steps span,
+html[data-store-theme="dark"] .empty-result p,
+html[data-store-theme="dark"] .footer-payments span {
+  color: var(--muted);
+}
+
+html[data-store-theme="dark"] .search-box input,
+html[data-store-theme="dark"] .list-tools select,
+html[data-store-theme="dark"] .filter-block > button span,
+html[data-store-theme="dark"] .contact-form input,
+html[data-store-theme="dark"] .contact-form select,
+html[data-store-theme="dark"] .contact-form textarea,
+html[data-store-theme="dark"] .management-form input,
+html[data-store-theme="dark"] .checkout-fields input,
+html[data-store-theme="dark"] .track-panel input {
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .search-box input::placeholder,
+html[data-store-theme="dark"] .contact-form input::placeholder,
+html[data-store-theme="dark"] .contact-form textarea::placeholder,
+html[data-store-theme="dark"] .management-form input::placeholder {
+  color: var(--muted);
+}
+
+html[data-store-theme="dark"] .circle-photo,
+html[data-store-theme="dark"] .product-image,
+html[data-store-theme="dark"] .quick-image,
+html[data-store-theme="dark"] .account-item > img,
+html[data-store-theme="dark"] .order-products img {
+  background: #1b2940;
+}
+
+html[data-store-theme="dark"] .circle-photo {
+  border-color: var(--surface);
+}
+
+html[data-store-theme="dark"] .brand-logo {
+  border-color: var(--line);
+  background: rgba(20, 31, 49, 0.92);
+}
+
+html[data-store-theme="dark"] .promo-tile:not(:has(.promo-tile-img.is-ready)) {
+  background: linear-gradient(135deg, #1d2c43, #152238);
+}
+
+html[data-store-theme="dark"] .promo-tile.has-copy::before {
+  background: linear-gradient(90deg, rgba(11, 18, 32, 0.96), rgba(11, 18, 32, 0.82) 62%, rgba(11, 18, 32, 0.56));
+}
+
+html[data-store-theme="dark"] .promo-tile-copy b,
+html[data-store-theme="dark"] .promo-tile-go {
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .promo-tile-copy em {
+  color: #c3cee0;
+}
+
+html[data-store-theme="dark"] .promo-tile-go,
+html[data-store-theme="dark"] .suggestion-all,
+html[data-store-theme="dark"] .rail-arrow,
+html[data-store-theme="dark"] .quick-link,
+html[data-store-theme="dark"] .add-button,
+html[data-store-theme="dark"] .quantity-control,
+html[data-store-theme="dark"] .quantity-control button {
+  background: #1b2940;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .quantity-control button:hover,
+html[data-store-theme="dark"] .suggestions > a:hover,
+html[data-store-theme="dark"] .suggestion-all:hover {
+  background: #253653;
+}
+
+html[data-store-theme="dark"] .modal-close {
+  background: #1b2940;
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .footer-payments span {
+  background: #1b2940;
+  border-color: var(--line);
+}
+
+html[data-store-theme="dark"] .management-header:not(.admin-top),
+html[data-store-theme="dark"] .management-sidebar,
+html[data-store-theme="dark"] .empty-account,
+html[data-store-theme="dark"] .order-card,
+html[data-store-theme="dark"] .checkout-fields,
+html[data-store-theme="dark"] .summary-card,
+html[data-store-theme="dark"] .track-panel > form,
+html[data-store-theme="dark"] .invoice-panel {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+html[data-store-theme="dark"] .management-title h1,
+html[data-store-theme="dark"] .management-form label,
+html[data-store-theme="dark"] .checkout-fields > label,
+html[data-store-theme="dark"] .track-panel label,
+html[data-store-theme="dark"] .management-sidebar button,
+html[data-store-theme="dark"] .management-header > div,
+html[data-store-theme="dark"] .invoice-meta b {
+  color: var(--ink);
+}
+
+html[data-store-theme="dark"] .management-form input,
+html[data-store-theme="dark"] .checkout-fields input,
+html[data-store-theme="dark"] .track-panel input {
+  background: #0f192a;
+  border-color: var(--line);
+}
+
+html[data-store-theme="dark"] .management-sidebar button:hover,
+html[data-store-theme="dark"] .payment-choice:has(input:checked) {
+  background: #1e2d45;
+}
+
+html[data-store-theme="dark"] .management-sidebar button.active {
+  background: linear-gradient(135deg, var(--blue), #536fae);
+  color: #fff;
+}
+
+html[data-store-theme="dark"] .search-clear,
+html[data-store-theme="dark"] .wish-button,
+html[data-store-theme="dark"] .brand-filter small {
+  background: #253653;
+  color: #d3def3;
+}
+
+html[data-store-theme="dark"] .quantity-control button.remove-item {
+  background: #2a1c2a;
+  color: #f0a3ab;
+}
